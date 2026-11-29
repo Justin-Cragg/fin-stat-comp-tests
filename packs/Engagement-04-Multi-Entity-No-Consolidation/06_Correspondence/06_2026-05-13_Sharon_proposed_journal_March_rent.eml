@@ -1,0 +1,24 @@
+From: Sharon Petley <sharon@petleybooks.example.nz>
+To: Priya Natarajan <priya@kahikatearowe.example.nz>
+Cc: Mark Whitcombe <mark@whitcombejoinery.example.nz>
+Subject: Quarry Rd March rent - journal to fix?
+Date: Wed, 13 May 2026 09:14:00 +1200
+Message-ID: <179581422172.795.17756643212168330048@whitcombe-scenario.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Hi Priya,
+
+When I was doing the intercompany I noticed Property has the March rent invoice (INV-0312, $9,200) as a debtor but Joinery doesn't have the bill - Mark says it never landed in the Joinery inbox, it was paid on 3 April.
+
+To make them match I was going to post this in Whitcombe Property Ltd:
+
+   Dr 4000 Rent received            8,000.00
+   Dr 2100 GST payable              1,200.00
+       Cr 1100 Accounts receivable - WJL   9,200.00
+   (reverse March rent - not recorded by tenant)
+
+Then both sides are nil. OK to post?
+
+Sharon

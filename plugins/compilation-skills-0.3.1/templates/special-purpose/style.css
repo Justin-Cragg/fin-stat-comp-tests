@@ -1,0 +1,19 @@
+/* House style for financial statements. Shared by the export and the review page. */
+.fs{--fs-ink:#1b1f24;--fs-muted:#5d6670;--fs-rule:#c9cfd6;font-family:"Source Serif 4",Georgia,"Times New Roman",serif;color:var(--fs-ink);line-height:1.5}
+.fs .page{padding:28px 0;border-bottom:1px dashed var(--fs-rule)}
+.fs h1{font-size:1.9rem;margin:0 0 8px}
+.fs h2{font-size:1.25rem;margin:0 0 2px}
+.fs h3{font-size:1rem;margin:18px 0 6px}
+.fs .sub,.fs .cover-sub{color:var(--fs-muted);margin:0 0 12px}
+.fs .cover{padding:64px 0}
+.fs table{border-collapse:collapse;width:100%;max-width:680px;font-variant-numeric:tabular-nums}
+.fs td,.fs th{padding:3px 8px;vertical-align:top}
+.fs th{font-weight:600;text-align:left;border-bottom:1px solid var(--fs-ink)}
+.fs .n{text-align:right;white-space:nowrap;width:8.5em}
+.fs .noteh,.fs .noteref{width:3em;text-align:center;color:var(--fs-muted)}
+.fs tr.h td{font-weight:600;padding-top:12px}
+.fs tr.total td{font-weight:600}
+.fs tr.total td.n{border-top:1px solid var(--fs-ink);border-bottom:3px double var(--fs-ink)}
+.fs .pending{color:#9a5b00}
+.fs .dir td:first-child{color:var(--fs-muted);width:12em}
+@media print{.fs .page{break-after:page;border:0}}

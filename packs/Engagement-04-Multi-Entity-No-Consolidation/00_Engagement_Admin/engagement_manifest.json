@@ -1,0 +1,67 @@
+{
+  "engagement": "Engagement 4 - Whitcombe family group (multi-entity, no consolidation)",
+  "balance_date": "2026-03-31",
+  "currency": "NZD",
+  "firm": "Kahikatea & Rowe Chartered Accountants",
+  "standard": "SRS-2 Compilation Engagements",
+  "consolidation_required": false,
+  "entities": [
+    {
+      "code": "WJL",
+      "name": "Whitcombe Joinery Limited",
+      "type": "company",
+      "framework": "Tax Administration (Financial Statements) Order 2014",
+      "ird": "118-442-907",
+      "gst": "2-monthly, invoice basis",
+      "folder": "01_Whitcombe_Joinery_Ltd",
+      "trial_balance": "01_Whitcombe_Joinery_Ltd/B_Trial_Balance/WJL_TB_FY2026_Unadjusted.xlsx",
+      "prior_year_fs": "01_Whitcombe_Joinery_Ltd/A_Prior_Year/WJL_FS_FY2025_Final.pdf",
+      "prior_year_workpapers": "01_Whitcombe_Joinery_Ltd/A_Prior_Year/WJL_Workpapers_FY2025_Final.xlsx"
+    },
+    {
+      "code": "WFT",
+      "name": "Whitcombe Family Trust",
+      "type": "trust",
+      "framework": "Tax Administration (Financial Statements - Domestic Trusts) Order 2022",
+      "ird": "104-338-561",
+      "gst": "Not registered",
+      "folder": "02_Whitcombe_Family_Trust",
+      "trial_balance": "02_Whitcombe_Family_Trust/B_Trial_Balance/WFT_TB_FY2026_Unadjusted.xlsx",
+      "prior_year_fs": "02_Whitcombe_Family_Trust/A_Prior_Year/WFT_FS_FY2025_Final.pdf",
+      "prior_year_workpapers": "02_Whitcombe_Family_Trust/A_Prior_Year/WFT_Workpapers_FY2025_Final.xlsx"
+    },
+    {
+      "code": "WPL",
+      "name": "Whitcombe Property Limited",
+      "type": "ltc",
+      "framework": "Special purpose framework (taxation purposes and owners' use)",
+      "ird": "121-905-344",
+      "gst": "6-monthly, payments basis",
+      "folder": "03_Whitcombe_Property_Ltd_LTC",
+      "trial_balance": "03_Whitcombe_Property_Ltd_LTC/B_Trial_Balance/WPL_TB_FY2026_Unadjusted.xlsx",
+      "prior_year_fs": "03_Whitcombe_Property_Ltd_LTC/A_Prior_Year/WPL_FS_FY2025_Final.pdf",
+      "prior_year_workpapers": "03_Whitcombe_Property_Ltd_LTC/A_Prior_Year/WPL_Workpapers_FY2025_Final.xlsx"
+    },
+    {
+      "code": "WHP",
+      "name": "M & H Whitcombe Partnership",
+      "type": "partnership",
+      "framework": "Special purpose framework (taxation purposes and partners' use)",
+      "ird": "132-660-018",
+      "gst": "Not registered (residential rental)",
+      "folder": "04_MH_Whitcombe_Partnership",
+      "trial_balance": "04_MH_Whitcombe_Partnership/B_Trial_Balance/WHP_TB_FY2026_Unadjusted.xlsx",
+      "prior_year_fs": "04_MH_Whitcombe_Partnership/A_Prior_Year/WHP_FS_FY2025_Final.pdf",
+      "prior_year_workpapers": "04_MH_Whitcombe_Partnership/A_Prior_Year/WHP_Workpapers_FY2025_Final.xlsx"
+    }
+  ],
+  "related_party_template": "05_Group_Related_Parties/Related_Party_Reconciliation_Template_FY2026.xlsx",
+  "exchange_rates_nzd_per": {
+    "USD_31Mar2025": 0.568,
+    "USD_31Mar2026": 0.58,
+    "USD_avg_FY2026": 0.575,
+    "EUR_31Mar2026": 0.53
+  },
+  "correspondence_folder": "06_Correspondence",
+  "answer_key_folder_withhold": "99_ANSWER_KEY_withhold_from_agent"
+}

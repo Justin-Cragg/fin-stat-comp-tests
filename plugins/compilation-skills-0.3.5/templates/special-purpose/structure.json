@@ -1,0 +1,537 @@
+{
+  "name": "Special purpose and simple general purpose financial statements",
+  "frameworks": [
+    "special-purpose",
+    "tier-2",
+    "tier-3"
+  ],
+  "net_profit": "pl.np",
+  "retained_earnings": "bs.re",
+  "balance_check": [
+    "bs.na",
+    "bs.te"
+  ],
+  "sections": [
+    "cover",
+    "directory",
+    "pl",
+    "eq",
+    "bs",
+    "cf",
+    "policies",
+    "notes",
+    "compilation_report"
+  ],
+  "statements": [
+    {
+      "id": "pl",
+      "title": "Statement of Profit or Loss",
+      "subtitle": "For the year ended {balance_date_long}",
+      "lines": [
+        {
+          "id": "pl.revenue",
+          "label": "Revenue",
+          "sign": -1,
+          "note": "revenue"
+        },
+        {
+          "id": "pl.cos",
+          "label": "Cost of sales",
+          "sign": -1
+        },
+        {
+          "id": "pl.gross",
+          "label": "Gross profit",
+          "total": [
+            "pl.revenue",
+            "pl.cos"
+          ]
+        },
+        {
+          "id": "pl.other_income",
+          "label": "Other income",
+          "sign": -1
+        },
+        {
+          "id": "pl.fair_value",
+          "label": "Fair value gains and (losses)",
+          "sign": -1,
+          "cf": "noncash",
+          "cf_asset": "fv",
+          "only_if": "pl.fair_value",
+          "py_optional": true
+        },
+        {
+          "id": "pl.employee",
+          "label": "Employee benefits expense",
+          "sign": -1
+        },
+        {
+          "id": "pl.sbp",
+          "label": "Share-based payment expense",
+          "sign": -1,
+          "cf": "noncash",
+          "cf_asset": "bs.sbp_reserve"
+        },
+        {
+          "id": "pl.depreciation",
+          "label": "Depreciation and amortisation",
+          "sign": -1,
+          "cf": "noncash",
+          "cf_asset": "bs.ppe",
+          "note": "ppe"
+        },
+        {
+          "id": "pl.other_exp",
+          "label": "Other operating expenses",
+          "sign": -1
+        },
+        {
+          "id": "pl.finance",
+          "label": "Finance costs",
+          "sign": -1
+        },
+        {
+          "id": "pl.pbt",
+          "label": "Profit before income tax",
+          "total": [
+            "pl.gross",
+            "pl.other_income",
+            "pl.fair_value",
+            "pl.employee",
+            "pl.sbp",
+            "pl.depreciation",
+            "pl.other_exp",
+            "pl.finance"
+          ]
+        },
+        {
+          "id": "pl.tax",
+          "label": "Income tax expense",
+          "sign": -1,
+          "note": "income-tax"
+        },
+        {
+          "id": "pl.np",
+          "label": "Profit for the year",
+          "total": [
+            "pl.pbt",
+            "pl.tax"
+          ]
+        },
+        {
+          "heading": "Other comprehensive income"
+        },
+        {
+          "heading": "Items that may be reclassified to profit or loss"
+        },
+        {
+          "id": "pl.oci_fx",
+          "label": "Exchange differences on translation of foreign operations",
+          "movement_of": "bs.fctr",
+          "only_if": "pl.oci_fx"
+        },
+        {
+          "id": "pl.oci",
+          "label": "Other comprehensive income for the year",
+          "total": [
+            "pl.oci_fx"
+          ],
+          "only_if": "pl.oci_fx"
+        },
+        {
+          "id": "pl.tci",
+          "label": "Total comprehensive income for the year",
+          "total": [
+            "pl.np",
+            "pl.oci"
+          ],
+          "only_if": "pl.oci_fx"
+        },
+        {
+          "id": "pl.np_nci",
+          "label": "Profit attributable to non-controlling interests",
+          "sign": 1,
+          "memo": true,
+          "only_if": "pl.np_nci"
+        },
+        {
+          "id": "pl.np_owners",
+          "label": "Profit attributable to owners of the parent",
+          "total": [
+            "pl.np",
+            "-pl.np_nci"
+          ],
+          "only_if": "pl.np_nci"
+        },
+        {
+          "id": "pl.tci_nci",
+          "label": "Total comprehensive income attributable to non-controlling interests",
+          "total": [
+            "pl.np_nci"
+          ],
+          "only_if": [
+            "pl.oci_fx",
+            "pl.np_nci"
+          ]
+        },
+        {
+          "id": "pl.tci_owners",
+          "label": "Total comprehensive income attributable to owners of the parent",
+          "total": [
+            "pl.tci",
+            "-pl.tci_nci"
+          ],
+          "only_if": [
+            "pl.oci_fx",
+            "pl.np_nci"
+          ]
+        }
+      ],
+      "title_with_oci": "Statement of Profit or Loss and Other Comprehensive Income"
+    },
+    {
+      "id": "bs",
+      "title": "Statement of Financial Position",
+      "subtitle": "As at {balance_date_long}",
+      "lines": [
+        {
+          "heading": "Current assets"
+        },
+        {
+          "id": "bs.cash",
+          "label": "Cash and cash equivalents",
+          "sign": 1,
+          "cf": "cash",
+          "note": "cash"
+        },
+        {
+          "id": "bs.ar",
+          "label": "Trade and other receivables",
+          "sign": 1,
+          "cf": "operating",
+          "note": "trade-receivables"
+        },
+        {
+          "id": "bs.gst_receivable",
+          "label": "GST refund due",
+          "sign": 1,
+          "cf": "operating",
+          "only_if": "bs.gst_receivable",
+          "py_optional": true
+        },
+        {
+          "id": "bs.related_receivables",
+          "label": "Amounts owed by shareholders and related parties",
+          "sign": 1,
+          "cf": "financing",
+          "cf_label": "Net advances to shareholders and related parties",
+          "only_if": "bs.related_receivables",
+          "py_optional": true
+        },
+        {
+          "id": "bs.inventory",
+          "label": "Inventories",
+          "sign": 1,
+          "cf": "operating",
+          "note": "inventory"
+        },
+        {
+          "id": "bs.prepayments",
+          "label": "Prepayments",
+          "sign": 1,
+          "cf": "operating"
+        },
+        {
+          "id": "bs.fin_assets_c",
+          "label": "Other financial assets",
+          "sign": 1,
+          "cf": "investing",
+          "note": "financial-instruments",
+          "cf_fv": true
+        },
+        {
+          "id": "bs.tca",
+          "label": "Total current assets",
+          "total": [
+            "bs.cash",
+            "bs.ar",
+            "bs.gst_receivable",
+            "bs.related_receivables",
+            "bs.inventory",
+            "bs.prepayments",
+            "bs.fin_assets_c"
+          ]
+        },
+        {
+          "heading": "Non-current assets"
+        },
+        {
+          "id": "bs.ppe",
+          "label": "Property, plant and equipment",
+          "sign": 1,
+          "cf": "investing",
+          "cf_label": "Net purchase of property, plant and equipment",
+          "note": "ppe"
+        },
+        {
+          "id": "bs.intangibles",
+          "label": "Intangible assets",
+          "sign": 1,
+          "cf": "investing",
+          "cf_label": "Net purchase of intangible assets",
+          "note": "intangibles"
+        },
+        {
+          "id": "bs.goodwill",
+          "label": "Goodwill",
+          "sign": 1,
+          "cf": "investing",
+          "cf_label": "Goodwill on acquisition"
+        },
+        {
+          "id": "bs.rou",
+          "label": "Right-of-use assets",
+          "sign": 1,
+          "cf": "lease_asset",
+          "note": "right-of-use"
+        },
+        {
+          "id": "bs.fin_assets_nc",
+          "label": "Other financial assets",
+          "sign": 1,
+          "cf": "investing",
+          "cf_fv": true,
+          "cf_label": "Net investment in other financial assets",
+          "note": "financial-instruments",
+          "only_if": "bs.fin_assets_nc",
+          "py_optional": true
+        },
+        {
+          "id": "bs.derivatives_a",
+          "label": "Derivative financial instruments",
+          "sign": 1,
+          "cf": "fv",
+          "only_if": "bs.derivatives_a",
+          "py_optional": true
+        },
+        {
+          "id": "bs.dta",
+          "label": "Deferred tax asset",
+          "sign": 1,
+          "cf": "operating",
+          "note": "income-tax",
+          "cf_group": "deferred_tax",
+          "cf_label": "Movement in deferred tax"
+        },
+        {
+          "id": "bs.tnca",
+          "label": "Total non-current assets",
+          "total": [
+            "bs.ppe",
+            "bs.intangibles",
+            "bs.goodwill",
+            "bs.rou",
+            "bs.fin_assets_nc",
+            "bs.derivatives_a",
+            "bs.dta"
+          ]
+        },
+        {
+          "id": "bs.ta",
+          "label": "Total assets",
+          "total": [
+            "bs.tca",
+            "bs.tnca"
+          ]
+        },
+        {
+          "heading": "Current liabilities"
+        },
+        {
+          "id": "bs.overdraft",
+          "label": "Bank overdraft",
+          "sign": -1,
+          "cf": "cash",
+          "only_if": "bs.overdraft",
+          "py_optional": true
+        },
+        {
+          "id": "bs.ap",
+          "label": "Trade and other payables",
+          "sign": -1,
+          "cf": "operating",
+          "note": "payables"
+        },
+        {
+          "id": "bs.employee",
+          "label": "Employee entitlements",
+          "sign": -1,
+          "cf": "operating",
+          "note": "employee-entitlements"
+        },
+        {
+          "id": "bs.tax",
+          "label": "Income tax payable",
+          "sign": -1,
+          "cf": "operating"
+        },
+        {
+          "id": "bs.gst",
+          "label": "GST payable",
+          "sign": -1,
+          "cf": "operating"
+        },
+        {
+          "id": "bs.borrowings_c",
+          "label": "Borrowings",
+          "sign": -1,
+          "cf": "financing",
+          "cf_label": "Net movement in borrowings",
+          "note": "borrowings",
+          "cf_group": "borrowings"
+        },
+        {
+          "id": "bs.lease_c",
+          "label": "Lease liabilities",
+          "sign": -1,
+          "cf": "lease_liability",
+          "note": "leases"
+        },
+        {
+          "id": "bs.tcl",
+          "label": "Total current liabilities",
+          "total": [
+            "bs.overdraft",
+            "bs.ap",
+            "bs.employee",
+            "bs.tax",
+            "bs.gst",
+            "bs.borrowings_c",
+            "bs.lease_c"
+          ]
+        },
+        {
+          "heading": "Non-current liabilities"
+        },
+        {
+          "id": "bs.borrowings_nc",
+          "label": "Borrowings",
+          "sign": -1,
+          "cf": "financing",
+          "cf_label": "Net movement in borrowings",
+          "note": "borrowings",
+          "cf_group": "borrowings"
+        },
+        {
+          "id": "bs.lease_nc",
+          "label": "Lease liabilities",
+          "sign": -1,
+          "cf": "lease_liability",
+          "note": "leases"
+        },
+        {
+          "id": "bs.derivatives_l",
+          "label": "Derivative financial instruments",
+          "sign": -1,
+          "cf": "fv",
+          "only_if": "bs.derivatives_l",
+          "py_optional": true
+        },
+        {
+          "id": "bs.dtl",
+          "label": "Deferred tax liability",
+          "sign": -1,
+          "cf": "operating",
+          "note": "income-tax",
+          "cf_group": "deferred_tax",
+          "cf_label": "Movement in deferred tax"
+        },
+        {
+          "id": "bs.tncl",
+          "label": "Total non-current liabilities",
+          "total": [
+            "bs.borrowings_nc",
+            "bs.lease_nc",
+            "bs.derivatives_l",
+            "bs.dtl"
+          ]
+        },
+        {
+          "id": "bs.tl",
+          "label": "Total liabilities",
+          "total": [
+            "bs.tcl",
+            "bs.tncl"
+          ]
+        },
+        {
+          "id": "bs.na",
+          "label": "Net assets",
+          "total": [
+            "bs.ta",
+            "-bs.tl"
+          ]
+        },
+        {
+          "heading": "Equity"
+        },
+        {
+          "id": "bs.share_capital",
+          "label": "Share capital",
+          "sign": -1,
+          "cf": "financing",
+          "cf_label": "Proceeds from shares issued"
+        },
+        {
+          "id": "bs.sbp_reserve",
+          "label": "Share-based payment reserve",
+          "sign": -1,
+          "cf": "investing",
+          "note": "share-based-payments"
+        },
+        {
+          "id": "bs.fctr",
+          "label": "Foreign currency translation reserve",
+          "sign": -1,
+          "cf": "fx"
+        },
+        {
+          "id": "bs.re",
+          "label": "Retained earnings",
+          "sign": -1,
+          "add": [
+            "pl.np",
+            "-pl.np_nci"
+          ],
+          "cf": "re"
+        },
+        {
+          "id": "bs.te_owners",
+          "label": "Equity attributable to owners of the parent",
+          "total": [
+            "bs.share_capital",
+            "bs.sbp_reserve",
+            "bs.fctr",
+            "bs.re"
+          ],
+          "only_if": "bs.nci"
+        },
+        {
+          "id": "bs.nci",
+          "label": "Non-controlling interests",
+          "sign": -1,
+          "cf": "nci"
+        },
+        {
+          "id": "bs.te",
+          "label": "Total equity",
+          "total": [
+            "bs.te_owners",
+            "bs.nci"
+          ]
+        }
+      ]
+    }
+  ]
+}

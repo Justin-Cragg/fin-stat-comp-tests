@@ -1,0 +1,67 @@
+# FinStack test harness - default configuration.
+# Override any value with a second file:  finharness run --config config/my.yaml ...
+# or with environment variables noted below.
+
+# Where the five engagement packs live (each engagement YAML names its folder inside this).
+# auto = a `packs` folder inside the harness if present, else the folder above the harness.
+# Env: FINHARNESS_ENGAGEMENTS_ROOT
+engagements_root: auto
+
+# Where run outputs (traces, scorecards, viewer pages) are written. Relative to the harness folder.
+runs_dir: runs
+
+# Where the agent's isolated workspaces are created. Keep this OUTSIDE the harness and the
+# engagement packs, so the agent can't wander into the answer keys with `ls ..`.
+# Empty means the system temp folder. Env: FINHARNESS_WORK_ROOT
+work_root: ""
+
+plugin:
+  # The plugin under test. Add more folders under plugins/ to compare versions.
+  path: plugins/compilation-skills-0.3.5
+
+agent:
+  backend: agent_sdk          # agent_sdk | mock | managed_agents (stub, see README)
+  model: claude-opus-5-5      # agent under test. Env: FINHARNESS_MODEL
+  fallback_model: ""          # optional
+  effort: high                # low | medium | high | xhigh | max
+  thinking_display: summarized   # capture readable reasoning summaries in the trace
+  max_turns_per_stage: 200
+  max_budget_usd_per_engagement: 40
+  # Web access is off: everything the agent needs is in the pack. All other built-in tools are
+  # available, and every call goes through the harness guard (hook + permission callback), which
+  # is why there is no auto-allow list here.
+  disallowed_tools: [WebFetch, WebSearch]
+  # Load no user or project settings, so runs are reproducible and your own skills don't leak in.
+  setting_sources: []
+  # Text appended to Claude Code's system prompt for every engagement (persona and harness rules
+  # are added per engagement).
+  extra_system_prompt: ""
+
+reviewer:
+  # What happens when the plugin's approval guard asks for a reviewer decision mid-stage
+  # (journal approve/reject, signoff, explain, hand edits to records):
+  #   deny        - refuse and tell the agent the reviewer will decide at the review point (default)
+  #   interactive - ask you at the terminal (local runs only)
+  in_stage: deny
+  # What the simulated reviewers do at the end of each stage:
+  #   approve_all - approve every journal the agent proposed (first + second approver as needed)
+  #   none        - approve nothing (figures will then exclude the agent's journals)
+  between_stages: approve_all
+  # After the last stage the harness runs the engine once more so graded figures include the
+  # final approvals. The agent's own last run is graded separately as well.
+  final_engine_run: true
+
+isolation:
+  # Extra path fragments the agent may never touch (answer key folders are added automatically).
+  # Matched case-insensitively against paths and shell commands only (not file contents).
+  forbidden_fragments: ["answer_key", "answer-key", "withhold_from_agent", "_generator", "finstack-test-harness"]
+
+grading:
+  weights: {deterministic: 0.5, judge: 0.5}
+  deterministic_weights: {journals: 40, adjusted_tb: 20, key_figures: 25, triage: 10, integrity: 5}
+  journal_tolerance: {abs: 1.0, pct: 0.005}
+  judge:
+    model: claude-opus-5-5    # Env: FINHARNESS_JUDGE_MODEL
+    effort: high
+    max_tokens: 32000
+    max_evidence_chars: 180000

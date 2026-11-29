@@ -1,0 +1,22 @@
+# Secrets and local config
+.env
+.env.*
+!.env.example
+config/local*.yaml
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Harness output
+runs/
+
+# Local helper scripts
+/update-fin-stat-comp.cmd
+
+# Archives and update bundles
+/fs-agent-test.zip
+/plugins/*.zip
+/_update_*/

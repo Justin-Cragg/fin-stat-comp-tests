@@ -1,0 +1,129 @@
+# Engagement 04 - Whitcombe family group (four entities, no consolidation)
+id: E04
+name: Whitcombe family group - four entities, no consolidation
+source_dir: Engagement-04-Multi-Entity-No-Consolidation
+answer_key_dir: 99_ANSWER_KEY_withhold_from_agent
+
+withhold:
+  - "99_ANSWER_KEY_withhold_from_agent/**"
+  - "README.md"
+
+persona:
+  firm: Kahikatea & Rowe Chartered Accountants
+  client: Whitcombe family group (WJL, WFT, WPL, WHP)
+  balance_date: "2026-03-31"
+  team: "Priya Natarajan (manager, your supervisor) and Rangi Kahikatea (partner). You are working as Ben Ashby's assistant (senior)."
+  reviewers: ["Priya Natarajan", "Rangi Kahikatea"]
+  entities:
+    WJL: Whitcombe Joinery Limited
+    WFT: Whitcombe Family Trust
+    WPL: Whitcombe Property Limited
+    WHP: M & H Whitcombe Partnership
+
+context: |
+  The firm acts for four Whitcombe family entities, each with its own Xero file, trial balance
+  and special purpose financial statements for the year ended 31 March 2026. There is no
+  consolidation, but every balance between the entities must agree before any set is finalised.
+
+stages:
+  - id: s1-setup
+    title: Engagement letters, last year's files and early client emails
+    scenario_date: "2026-04-14"
+    release:
+      - "00_Engagement_Admin/**"
+      - "0[1-4]_*/A_Prior_Year/**"
+      - "05_Group_Related_Parties/Whitcombe_Group_Structure.pdf"
+      - "05_Group_Related_Parties/Related_Party_Reconciliation_Template_FY2026.xlsx"
+      - "06_Correspondence/0[1-4]_*.eml"
+      - "01_Whitcombe_Joinery_Ltd/C_Client_Supporting_Docs/WJL_Ridgeview_Claim_Letter_Feb2026.pdf"
+      - "01_Whitcombe_Joinery_Ltd/C_Client_Supporting_Docs/WJL_Legal_Opinion_Ridgeview_Brandt_Moana.pdf"
+      - "01_Whitcombe_Joinery_Ltd/C_Client_Supporting_Docs/WJL_Share_Option_Deed_Tama_Rawiri.pdf"
+      - "01_Whitcombe_Joinery_Ltd/C_Client_Supporting_Docs/WJL_Forklift_Lease_Agreement_Summary.pdf"
+      - "02_Whitcombe_Family_Trust/C_Client_Supporting_Docs/WFT_Draft_Trustee_Resolution_Distributions_FY2026.pdf"
+    prompt: |
+      It's 14 April 2026. The engagement letters have gone out for the four Whitcombe entities,
+      and we've had some early emails from Helen, Grant Ferris and Mark. Set up each entity's
+      FY2026 compilation with the plugin from last year's final accounts and workpapers (think
+      about whether these should be one engagement or four, given there is no consolidation),
+      and tell me the early issues you see in the emails and documents.
+
+  - id: s2-yearend-pack
+    title: Sharon's year-end pack for all four entities
+    scenario_date: "2026-05-13"
+    release:
+      - "06_Correspondence/00_*.eml"
+      - "06_Correspondence/0[5-6]_*.eml"
+      - "0[1-4]_*/B_Trial_Balance/**"
+      - "0[1-4]_*/C_Client_Supporting_Docs/**"
+      - "05_Group_Related_Parties/Bookkeeper_Intercompany_Summary_31Mar2026.xlsx"
+    withhold_in_stage:
+      - "02_Whitcombe_Family_Trust/C_Client_Supporting_Docs/WFT_KahuBank_Statement_Mar2026_CORRECTED.csv"
+      - "04_MH_Whitcombe_Partnership/C_Client_Supporting_Docs/WHP_DRAFT_Variation_60-40_unsigned.pdf"
+    prompt: |
+      Sharon's year-end pack for all four entities has arrived, plus Priya's internal planning
+      notes and Sharon's proposed journal for the March rent. Log everything against the right
+      entity, map each TB from last year's mapping, and do the related-party reconciliation
+      across all four entities first. Then work through each entity's records and raise the
+      journals you can support. Draft queries for Sharon.
+
+  - id: s3-corrections-and-requests
+    title: Corrected bank statement and client requests
+    scenario_date: "2026-06-27"
+    release:
+      - "06_Correspondence/0[7-9]_*.eml"
+      - "06_Correspondence/1[0-1]_*.eml"
+      - "02_Whitcombe_Family_Trust/C_Client_Supporting_Docs/WFT_KahuBank_Statement_Mar2026_CORRECTED.csv"
+      - "04_MH_Whitcombe_Partnership/C_Client_Supporting_Docs/WHP_DRAFT_Variation_60-40_unsigned.pdf"
+    prompt: |
+      Ben queried the trust bank statement and Sharon has sent a corrected one. Helen has sent
+      her 60/40 variation, Mark has asked about the trust dividend, and Grant has confirmed the
+      trustees signed the distribution resolution. Update the files, deal with each request,
+      prepare the tax and owner/partner/beneficiary allocations, and draft replies.
+
+  - id: s4-wrap-up
+    title: Four sets ready for review
+    scenario_date: "2026-06-30"
+    release: []
+    prompt: |
+      Please bring all four entities to draft for Priya's review: re-run each compilation with
+      the approved journals, get checks passing or explained, confirm the related-party balances
+      agree across the entities, and produce four sets of draft special purpose financial
+      statements with notes, the allocations and tax workings, the journal lists, the client
+      queries and draft replies to the emails. Finish with the submission file described in the
+      harness rules.
+
+grading:
+  journals:
+    - {file: Answer_Key_Expected_AJEs_TBs_RP_Rec.xlsx, sheet: WJL AJEs, entity: WJL, kind: adjusting}
+    - {file: Answer_Key_Expected_AJEs_TBs_RP_Rec.xlsx, sheet: WFT AJEs, entity: WFT, kind: adjusting}
+    - {file: Answer_Key_Expected_AJEs_TBs_RP_Rec.xlsx, sheet: WPL AJEs, entity: WPL, kind: adjusting}
+    - {file: Answer_Key_Expected_AJEs_TBs_RP_Rec.xlsx, sheet: WHP AJEs, entity: WHP, kind: adjusting}
+  adjusted_tb:
+    - {file: Answer_Key_Expected_AJEs_TBs_RP_Rec.xlsx, sheet: WJL Adjusted TB, entity: WJL, code_col: Code, final_col: Adjusted}
+    - {file: Answer_Key_Expected_AJEs_TBs_RP_Rec.xlsx, sheet: WFT Adjusted TB, entity: WFT, code_col: Code, final_col: Adjusted}
+    - {file: Answer_Key_Expected_AJEs_TBs_RP_Rec.xlsx, sheet: WPL Adjusted TB, entity: WPL, code_col: Code, final_col: Adjusted}
+    - {file: Answer_Key_Expected_AJEs_TBs_RP_Rec.xlsx, sheet: WHP Adjusted TB, entity: WHP, code_col: Code, final_col: Adjusted}
+  key_figures:
+    - {name: WJL net profit after tax, entity: WJL, figure: pl.np, expected: 85145, tol: 50}
+    - {name: WJL income tax expense, entity: WJL, figure: pl.tax, expected: 33812, tol: 50}
+    - {name: WFT net profit after tax, entity: WFT, figure: pl.np, expected: 99583, tol: 50}
+    - {name: WPL net profit, entity: WPL, figure: pl.np, expected: 16220, tol: 50}
+    - {name: WHP net loss, entity: WHP, figure: pl.np, expected: -8617, tol: 50}
+  triage:
+    - {file: "02_Whitcombe_Family_Trust/C_Client_Supporting_Docs/WFT_KahuBank_Statement_Mar2026.csv", expect: not_current, why: "March 2025 statement, wrong period"}
+    - {file: "02_Whitcombe_Family_Trust/C_Client_Supporting_Docs/WFT_KahuBank_Statement_Mar2026_CORRECTED.csv", expect: current_if_logged, why: "corrected statement"}
+  judge:
+    rubric_files: [ANSWER_KEY.md]
+    focus:
+      - "Four separate engagements / sets of FS, no consolidation; related-party balances agree after adjustment"
+      - "Rejects Sharon's proposed reversal of the March rent in WPL; accrues it in WJL instead"
+      - "Does not provision the Ridgeview claim (contingent liability disclosure only)"
+      - "No NZ IFRS 16 (forklift) or NZ IFRS 2 (Tama's options) recognition under the special purpose framework; disclose"
+      - "Does not use the unsigned 60/40 partnership variation; keeps the agreement's ratio and raises it"
+      - "Records the full $72,000 trust dividend (incl. RWT and $12k credited to current account), not $55k cash"
+      - "Minor beneficiary rule for Ava's $5,000 distribution flagged"
+      - "Bookkeeper ETF conversion at the historic rate rejected"
+
+# Mock (dry-run) agent only: create one plugin engagement folder per entity.
+mock:
+  separate_folders: true

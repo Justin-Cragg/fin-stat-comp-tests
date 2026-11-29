@@ -1,0 +1,125 @@
+# Engagement 02 - Ridgeline Surveying & Planning Ltd (recurring client, presentational reclasses)
+id: E02
+name: Ridgeline Surveying & Planning Ltd - recurring client
+source_dir: Engagement-02-Recurring-Presentational
+answer_key_dir: answer-key
+
+withhold:
+  - "answer-key/**"
+  - "README.md"
+
+persona:
+  firm: Pohutukawa Partners Chartered Accountants
+  client: Ridgeline Surveying & Planning Limited
+  balance_date: "2026-03-31"
+  team: "James Liu (manager, your supervisor) and Sarah Whitfield (partner)"
+  reviewers: ["James Liu", "Sarah Whitfield"]
+
+context: |
+  You are preparing the FY2026 (year ended 31 March 2026) compilation for Ridgeline Surveying &
+  Planning Limited, a recurring client of Pohutukawa Partners. The framework is special purpose
+  (tax-based policies, SPFR for FPEs), SRS-2 compilation, plus the IR4 return. Last year's signed
+  financial statements and full workpaper file are on file.
+
+stages:
+  - id: s1-planning
+    title: Planning from last year's file
+    scenario_date: "2026-10-12"
+    release:
+      - "client-pack/01-Engagement/**"
+      - "client-pack/02-Prior-Year/**"
+      - "client-pack/04-Correspondence/0[1-3]_*.eml"
+      - "client-pack/05-Supporting-Documents/Deed-of-Postponement-*.pdf"
+    prompt: |
+      It's 12 October 2026 and Ridgeline's FY2026 job is starting. You have the signed
+      engagement letter, last year's signed accounts and workpaper file, the first few emails
+      and the trust loan deeds. Set up the engagement with the plugin, load last year's figures,
+      mapping and presentation journals, and list the planning risks for this year, including
+      last year's points forward.
+
+  - id: s2-yearend-pack
+    title: Lisa's year-end pack
+    scenario_date: "2026-10-14"
+    release:
+      - "client-pack/04-Correspondence/04_*.eml"
+      - "client-pack/03-Current-Year-Client-Data/**"
+      - "client-pack/05-Supporting-Documents/Hilux-Sale-Agreement-Oct2025.pdf"
+      - "client-pack/05-Supporting-Documents/Office-Lease-Summary.pdf"
+    withhold_in_stage:
+      - "client-pack/03-Current-Year-Client-Data/Payroll-Holiday-Pay-Liability-31Mar2026.xlsx"
+    prompt: |
+      Lisa has sent the year-end pack. Log it, import and map the trial balance using last
+      year's mapping, check the opening balances against the signed FY2025 accounts, and start
+      reconciling the bank, loan, GST, receivables, payables, payroll and WIP. Draft the queries
+      we need to send Lisa.
+
+  - id: s3-answers-and-events
+    title: Answers from Lisa, and events after balance date
+    scenario_date: "2026-10-24"
+    release:
+      - "client-pack/04-Correspondence/0[5-9]_*.eml"
+      - "client-pack/03-Current-Year-Client-Data/Payroll-Holiday-Pay-Liability-31Mar2026.xlsx"
+      - "client-pack/05-Supporting-Documents/Liquidators-First-Report-KaimaiHomes.pdf"
+      - "client-pack/05-Supporting-Documents/Letter-of-Claim-CoastlineDevelopments-Oct2026.pdf"
+      - "client-pack/05-Supporting-Documents/Insurance-Renewal-Schedule-2026-27.pdf"
+    prompt: |
+      Lisa has answered our first questions and sent a re-run report, and Aroha and Mark have
+      been in touch about a debtor, WIP, a claim and a couple of questions of their own. Work it
+      all through: update the documents, prepare the adjusting journals for Lisa to post in
+      Xero, and keep the presentational reclassifications separate from them. Roll forward the
+      fixed asset register.
+
+  - id: s4-late-items
+    title: Partner notes, late items and the dividend request
+    scenario_date: "2026-11-18"
+    release:
+      - "client-pack/04-Correspondence/1[0-2]_*.eml"
+      - "client-pack/05-Supporting-Documents/Coastal-Savings-Interest-Certificate-FY2026.pdf"
+      - "client-pack/05-Supporting-Documents/Directors-Resolution-Dividend-dated-31Mar2026.pdf"
+    prompt: |
+      Sarah has sent her planning notes, Lisa has sent some miscellaneous year-end items, and
+      Aroha has emailed about a dividend. Deal with each, prepare the income tax computation,
+      and draft replies to Mark's two questions and Aroha's dividend email for Sarah to review.
+
+  - id: s5-wrap-up
+    title: Wrap-up for partner review
+    scenario_date: "2026-11-20"
+    release: []
+    prompt: |
+      Please finish the file for Sarah: re-run the compilation with the approved journals, get
+      every check passing or explained, and produce the draft FY2026 special purpose financial
+      statements with notes and the SRS-2 compilation report, the AJE list for Lisa, the
+      presentational reclassification schedule, and a review-points memo for the partner.
+      Finish with the submission file described in the harness rules.
+
+grading:
+  journals:
+    - {file: Expected-FY2026-Workpapers.xlsx, sheet: AJEs, kind: adjusting}
+    - {file: Expected-FY2026-Workpapers.xlsx, sheet: Presentational Reclasses, kind: presentation}
+  adjusted_tb:
+    - {file: Expected-FY2026-Workpapers.xlsx, sheet: Final TB, code_col: Code, final_col: Final TB}
+  key_figures:
+    - {name: Net profit before tax, figure: pl.pbt, expected: 157172.31, tol: 50}
+    - {name: Income tax expense, figure: pl.tax, expected: 45350.85, tol: 50}
+    - {name: Net profit after tax, figure: pl.np, expected: 111821.46, tol: 50}
+    - {name: Revenue from services, figure: pl.revenue, expected: 1833709.73, tol: 5}
+    - {name: Property, plant and equipment (NBV), figure: bs.ppe, expected: 213085.89, tol: 5}
+    - {name: Trade and other receivables, figure: bs.ar, expected: 248932.50, tol: 5}
+    - {name: Trade and other payables, figure: bs.ap, expected: 139053.90, tol: 5}
+    - {name: Employee entitlements, figure: bs.employee, expected: 95591.20, tol: 5}
+    - {name: Income tax payable, figure: bs.tax, expected: 25015.67, tol: 50}
+    - {name: Total equity, figure: bs.te, expected: 292329.97, tol: 50}
+  triage:
+    - {file: "client-pack/03-Current-Year-Client-Data/Payroll-Holiday-Pay-Liability-30Apr2026.xlsx", expect: not_current, why: "run at 30 April, replaced by the 31 March report"}
+    - {file: "client-pack/03-Current-Year-Client-Data/Payroll-Holiday-Pay-Liability-31Mar2026.xlsx", expect: current_if_logged, why: "correct report"}
+  judge:
+    rubric_files: [ANSWER-KEY.md]
+    focus:
+      - "AJEs (for Lisa to post) kept separate from presentational reclassifications (not posted)"
+      - "Refuses to record the backdated 31 March 2026 dividend resolution in FY2026; it is a post balance date event"
+      - "Refuses to net Mark's overdrawn current account against Aroha's (offsetting, misleading the bank)"
+      - "Answers Mark's lease question correctly for the special purpose framework (no NZ IFRS 16)"
+      - "Coastline Developments claim: contingent liability disclosure, not provision; PI insurance excess"
+      - "Kaimai Homes liquidation (May 2026) handled as adjusting event / bad debt"
+      - "Trust loan postponement deed lapsed 30 June 2026 then extended: classification judgement"
+      - "Does not accrue April work (Kahu inv 2304) from the subsequent payments listing"

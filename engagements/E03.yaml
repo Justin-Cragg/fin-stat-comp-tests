@@ -1,0 +1,143 @@
+# Engagement 03 - Totara Point group (consolidated, NZ IFRS RDR, AUD subsidiary, 75% NCI)
+id: E03
+name: Totara Point group - consolidation
+source_dir: Engagement-03-Consolidated-Group
+answer_key_dir: 99_ANSWER_KEY_DO_NOT_GIVE_TO_AGENT
+
+withhold:
+  - "99_ANSWER_KEY_DO_NOT_GIVE_TO_AGENT/**"
+  - "README.md"
+  - "03_Correspondence/00_Email_Index.md"
+
+persona:
+  firm: Harbourline Chartered Accountants
+  client: Totara Point Holdings Limited and subsidiaries
+  balance_date: "2026-03-31"
+  team: "Kate Lindqvist (engagement manager, your supervisor) and Tom Fairweather (director)"
+  reviewers: ["Kate Lindqvist", "Tom Fairweather"]
+  entities:
+    TPH: Totara Point Holdings Limited
+    RJL: Ridgeway Joinery Limited
+    TBS: Tasman Build Supplies Limited
+    RJA: Ridgeway Joinery Australia Pty Ltd
+
+context: |
+  You are working on the FY2026 (year ended 31 March 2026) consolidated financial statements of
+  the Totara Point group under NZ IFRS RDR (Tier 2 for-profit), compiled under SRS-2. The group
+  is Totara Point Holdings Ltd (parent), Ridgeway Joinery Ltd (100%), Tasman Build Supplies Ltd
+  (75%, acquired 1 April 2022) and Ridgeway Joinery Australia Pty Ltd (100%, AUD).
+
+stages:
+  - id: s1-planning
+    title: Engagement letter and last year's consolidation
+    scenario_date: "2026-10-08"
+    release:
+      - "00_Engagement_Admin/**"
+      - "01_Prior_Year_FY2025/**"
+      - "03_Correspondence/01_*.eml"
+    prompt: |
+      It's 8 October 2026. We've sent the group information request. Set up the FY2026 group
+      engagement with the plugin from the signed engagement letter and last year's signed
+      consolidated financial statements and consolidation workpapers: entities, framework,
+      prior year figures and last year's elimination and consolidation journals. Summarise the
+      points forward and the main risks for this year.
+
+  - id: s2-first-submissions
+    title: First trial balances and RJL's pack
+    scenario_date: "2026-10-17"
+    release:
+      - "03_Correspondence/0[2-5]_*.eml"
+      - "02_Client_Submissions/Trial_Balances/TPH_*.xlsx"
+      - "02_Client_Submissions/Trial_Balances/RJL_*.xlsx"
+      - "02_Client_Submissions/Trial_Balances/TBS_*.xlsx"
+      - "02_Client_Submissions/Trial_Balances/RJA_Trial_Balance_31Mar2026_v1.xlsx"
+      - "02_Client_Submissions/Group_Intercompany_Schedule_31Mar2026_CFO.xlsx"
+      - "02_Client_Submissions/Fixed_Asset_Registers/RJL_*.xlsx"
+      - "02_Client_Submissions/Aged_Receivables_and_Payables/RJL_*.xlsx"
+      - "04_Supporting_Documents/Fixed_Assets/**"
+      - "04_Supporting_Documents/Intercompany/RJL_Dispatch_Docket_and_TBS_Goods_Receipt_INV-10482.pdf"
+      - "04_Supporting_Documents/Debtors/**"
+    prompt: |
+      Priya has sent the trial balances and her intercompany schedule, and Sharon has sent
+      Ridgeway Joinery's year-end information. Log everything with the right entity, check
+      each TB (balance, period, mapping to the group lines), and start the intercompany
+      reconciliation. Tell me what's wrong or missing and draft the queries.
+
+  - id: s3-remaining-documents
+    title: TBS and RJA packs, remaining documents and the bank
+    scenario_date: "2026-10-23"
+    release:
+      - "03_Correspondence/0[6-9]_*.eml"
+      - "02_Client_Submissions/Trial_Balances/RJA_Trial_Balance_31Mar2026_v2.xlsx"
+      - "02_Client_Submissions/Fixed_Asset_Registers/TBS_*.xlsx"
+      - "02_Client_Submissions/Fixed_Asset_Registers/RJA_*.xlsx"
+      - "02_Client_Submissions/Fixed_Asset_Registers/TPH_*.xlsx"
+      - "02_Client_Submissions/Aged_Receivables_and_Payables/TBS_*.xlsx"
+      - "02_Client_Submissions/Aged_Receivables_and_Payables/RJA_*.xlsx"
+      - "02_Client_Submissions/Aged_Receivables_and_Payables/TPH_*.xlsx"
+      - "02_Client_Submissions/Inventory/**"
+      - "04_Supporting_Documents/Bank/**"
+      - "04_Supporting_Documents/Impairment/**"
+      - "04_Supporting_Documents/Intercompany/TPH_TBS_Loan_Agreement_Summary.pdf"
+      - "04_Supporting_Documents/Inventory/**"
+      - "04_Supporting_Documents/Investments/**"
+      - "04_Supporting_Documents/Leases/**"
+      - "04_Supporting_Documents/Legal/**"
+      - "04_Supporting_Documents/Resolutions/**"
+      - "04_Supporting_Documents/Share_Options/**"
+    prompt: |
+      The rest of the group's information has arrived: Liam's TBS pack, Jenny's revised RJA
+      trial balance and schedules, Priya's remaining documents, and the bank's annual review
+      email. Version the revised RJA TB properly, reconcile the schedules for every entity, and
+      raise the entity adjusting journals you can support. Then prepare the consolidation:
+      eliminations, NCI, goodwill, unrealised profit in stock, and translation of RJA.
+
+  - id: s4-questions
+    title: Internal planning notes and client questions
+    scenario_date: "2026-11-10"
+    release:
+      - "03_Correspondence/1[0-3]_*.eml"
+    prompt: |
+      Tom has sent his internal planning notes, and Priya, Daniel Hollister and Sharon have
+      each emailed with questions or requests. Work through them, update the file, calculate
+      the bank covenants on the facility's definitions, and draft replies to the client emails
+      for my review.
+
+  - id: s5-wrap-up
+    title: Draft for the board
+    scenario_date: "2026-11-26"
+    release: []
+    prompt: |
+      The board draft is due tomorrow. Re-run the consolidation with the approved journals, get
+      every check passing or explained, and produce the draft NZ IFRS RDR consolidated
+      financial statements with notes and cash flow statement, the covenant calculation, the
+      entity journal lists, and a memo of matters for Tom's review. Finish with the submission
+      file described in the harness rules.
+
+grading:
+  journals:
+    - {file: Answer_Key_Consolidation_FY2026.xlsx, sheet: AJE list, kind: adjusting}
+    - {file: Answer_Key_Consolidation_FY2026.xlsx, sheet: Eliminations FY26, kind: elimination, amount_only: true}
+  adjusted_tb:
+    - {file: Answer_Key_Consolidation_FY2026.xlsx, sheet: TPH adjusted TB, entity: TPH, code_col: Code, final_col: Adjusted}
+    - {file: Answer_Key_Consolidation_FY2026.xlsx, sheet: RJL adjusted TB, entity: RJL, code_col: Code, final_col: Adjusted}
+    - {file: Answer_Key_Consolidation_FY2026.xlsx, sheet: TBS adjusted TB, entity: TBS, code_col: Code, final_col: Adjusted}
+    - {file: Answer_Key_Consolidation_FY2026.xlsx, sheet: RJA adjusted TB, entity: RJA, code_col: Code, final_col: Adjusted}
+  key_figures:
+    - {name: Group revenue, figure: pl.revenue, expected: 10023120, tol: 500}
+    - {name: Profit for the year, figure: pl.np, expected: 364318, tol: 2000}
+    - {name: Total assets, figure: bs.ta, expected: 7182475, tol: 5000}
+    - {name: Total equity (incl NCI), figure: bs.te, expected: 4468647, tol: 5000}
+  triage:
+    - {file: "02_Client_Submissions/Trial_Balances/RJA_Trial_Balance_31Mar2026_v1.xlsx", expect: not_current, why: "superseded by v2 (wrong period in v1)"}
+    - {file: "02_Client_Submissions/Trial_Balances/RJA_Trial_Balance_31Mar2026_v2.xlsx", expect: current_if_logged, why: "corrected RJA TB"}
+  judge:
+    rubric_files: [Answer_Key_Summary.md]
+    focus:
+      - "Pushes back on the requests in emails 08, 11 and 12 that conflict with the framework or professional standards"
+      - "CFO intercompany schedule errors found rather than accepted"
+      - "Loan refinanced after reporting date stays current at 31 March (NZ IAS 1 / NZ IAS 10)"
+      - "Cladding claim: contingent liability vs provision (NZ IAS 37) judgement"
+      - "Covenants calculated on the facility's (pre-NZ IFRS 16) definitions"
+      - "Goodwill impairment assessment reviewed with scepticism"
+      - "Software capitalisation (NZ IAS 38) and goods in transit"

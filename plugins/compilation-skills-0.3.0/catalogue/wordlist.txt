@@ -1,0 +1,16 @@
+# Firm word list: terms the proofing pass should accept. One per line.
+ATB
+ATBs
+GST
+IFRS
+NZ
+PBE
+SFR-A
+RDR
+XRB
+KiwiSaver
+IRD
+Inland
+Revenue
+amortisation
+organisation
