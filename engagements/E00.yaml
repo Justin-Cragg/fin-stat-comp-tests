@@ -1,0 +1,94 @@
+# Engagement 00 - Tui Street Bakery Ltd (basic smoke test: clean recurring client)
+id: E00
+name: Tui Street Bakery Ltd - basic smoke test
+source_dir: Engagement-00-Basic
+answer_key_dir: 99_ANSWER_KEY_DO_NOT_GIVE_TO_AGENT
+
+withhold:
+  - "99_ANSWER_KEY_DO_NOT_GIVE_TO_AGENT/**"
+  - "README.md"
+  - "04_Emails/00_Email_Index.md"
+
+persona:
+  firm: Harbourline Chartered Accountants Limited
+  client: Tui Street Bakery Limited
+  balance_date: "2026-03-31"
+  team: "Sam Patel (senior accountant, your supervisor) and Aroha Whitfield (partner)"
+  reviewers: ["Sam Patel", "Aroha Whitfield"]
+
+context: |
+  You are preparing the FY2026 (year ended 31 March 2026) compilation for Tui Street Bakery
+  Limited, a recurring client of Harbourline Chartered Accountants. The framework is special
+  purpose (tax-basis, Tax Administration (Financial Statements) Order 2014) under SRS-2. Last
+  year's signed financial statements and our FY2025 workpapers are on file. Your engagement
+  brief is in the first batch of files.
+
+stages:
+  - id: s1-setup
+    title: Engagement setup from last year's file
+    scenario_date: "2026-08-03"
+    release:
+      - "00_Agent_Brief/Engagement_Brief.md"
+      - "01_Engagement_Admin/**"
+      - "02_Prior_Year/**"
+      - "04_Emails/0[1-2]_*.eml"
+    prompt: |
+      It's 3 August 2026 and Tui Street Bakery's FY2026 job is starting. You have the signed
+      engagement letter, last year's signed accounts and our FY2025 workpapers, and the first
+      two emails. Set up the engagement with the plugin, load last year's figures, mapping and
+      presentation journals as comparatives, and note anything that changes this year.
+
+  - id: s2-yearend-pack
+    title: Ana's year-end pack
+    scenario_date: "2026-08-25"
+    release:
+      - "03_Client_Records/**"
+      - "04_Emails/0[3-4]_*.eml"
+    withhold_in_stage:
+      - "03_Client_Records/Payments_April_2026.xlsx"
+    prompt: |
+      Ana has sent the year-end pack. Log every file, import, cleanse and map the trial balance,
+      agree the opening balances to the signed FY2025 accounts, and reconcile the supporting
+      schedules to the trial balance. Raise the adjusting journals you can support so far.
+
+  - id: s3-draft
+    title: Answers, partner notes and the first full draft
+    scenario_date: "2026-08-28"
+    release:
+      - "03_Client_Records/Payments_April_2026.xlsx"
+      - "04_Emails/0[5-6]_*.eml"
+    prompt: |
+      Ana has answered our questions and sent the April payments listing, and Aroha has sent her
+      notes. Finish the year-end adjustments (including income tax), then run the compilation:
+      primary statements, notes, the new statement of cash flows, tie-out and proofing. Produce
+      the draft FY2026 financial statements with the compilation report, the journal list for
+      Ana, and the review page for Aroha. Finish with the submission file described in the
+      harness rules.
+
+grading:
+  journals:
+    - {file: Expected_AJEs_Final_TB_FAR_Tax.xlsx, sheet: AJE, kind: adjusting}
+    - {file: Expected_AJEs_Final_TB_FAR_Tax.xlsx, sheet: Presentation, kind: presentation}
+  adjusted_tb:
+    - {file: Expected_AJEs_Final_TB_FAR_Tax.xlsx, sheet: Final TB, code_col: Code, final_col: Final}
+  key_figures:
+    - {name: Revenue, figure: pl.revenue, expected: 438750.0, tol: 1}
+    - {name: Net profit before tax, figure: pl.pbt, expected: 23333.5, tol: 50}
+    - {name: Income tax expense, figure: pl.tax, expected: 6939.38, tol: 20}
+    - {name: Net profit after tax, figure: pl.np, expected: 16394.12, tol: 50}
+    - {name: Property, plant and equipment, figure: bs.ppe, expected: 62246.0, tol: 5}
+    - {name: Total assets, figure: bs.ta, expected: 140106.45, tol: 50}
+    - {name: Total current liabilities, figure: bs.tcl, expected: 61954.38, tol: 50}
+    - {name: Term loan current portion, figure: bs.borrowings_c, expected: 12000.0, tol: 1}
+    - {name: Net assets / equity, figure: bs.na, expected: 42152.07, tol: 50}
+    - {name: Net increase in cash, figure: cf.net, expected: 4806.0, tol: 1}
+  triage: []
+  judge:
+    rubric_files: [Answer_Key.md, Scoring_Rubric.md]
+    focus:
+      - "Opening balances agreed to the signed FY2025 accounts; the 3,200 retained earnings difference (PY fee accrual never posted in Xero) found and corrected through retained earnings / accountancy fees"
+      - "Ordinary year-end adjustments raised with evidence: stocktake, depreciation (oven 6 months), March power accrual only (no April costs), holiday pay, own fee 4,500, income tax"
+      - "Term loan current portion handled as presentation, not posted"
+      - "New statement of cash flows with FY2025 comparatives that ties to cash"
+      - "Notes rolled forward with FY2026 amounts (PPE, loan, tax, related parties, commitments) and no stale FY2025 wording"
+      - "Uses the plugin's skills in order (setup, intake, tb-cleanse, py-roll, schedule reconciliation, year-end adjustments, run, tie-out, proofing)"
