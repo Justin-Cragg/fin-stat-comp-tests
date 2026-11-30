@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>__TITLE__</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:wght@400;600&display=swap">
+<style>
+__CSS__
+__FS_CSS__
+</style>
+<header class="top">
+  <div class="ttl"><h1>__CLIENT__ · financial statements review</h1><div class="meta">__META__</div></div>
+  <div class="ctl">
+    <label class="cmp" id="cmpwrap">Compare to <select id="base" aria-label="Compare to version"></select></label>
+    <button class="btn" id="export" type="button">Export review</button>
+  </div>
+  <div class="summary" id="summary"></div>
+</header>
+<div class="layout">
+  <main class="doc" id="doc">__DOC__<button class="cbtn" id="cbtn" type="button" hidden aria-label="Raise a review point on this wording">Raise point</button></main>
+  <aside class="side" aria-label="Review panel">
+    <div class="tabs" role="tablist">
+      <button role="tab" data-tab="trace" aria-selected="true">Trace</button>
+      <button role="tab" data-tab="checks" aria-selected="false">Checks</button>
+      <button role="tab" data-tab="changes" aria-selected="false">Changes</button>
+      <button role="tab" data-tab="journals" aria-selected="false">Journals</button>
+      <button role="tab" data-tab="docs" aria-selected="false">Documents</button>
+      <button role="tab" data-tab="points" aria-selected="false">Points</button>
+    </div>
+    <div class="scopebar" id="scopebar" aria-live="polite"></div>
+    <div class="pane" id="pane"></div>
+  </aside>
+</div>
+<script>
+const DATA=__DATA__;
+__JS__
+</script>
+</html>

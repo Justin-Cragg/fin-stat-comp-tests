@@ -1,0 +1,8 @@
+{
+  "name": "compilation-skills",
+  "version": "0.4.1",
+  "description": "Financial statement compilations from client documents to draft accounts: intake, TB cleanse, reconciliations, prior year roll, adjustments and tax, journals, consolidation, statements, cash flow, notes, tie-out and proofing. Includes a review page that traces every number to its source, compares versions and takes review points and journal approvals, plus Excel workpaper and Word exports.",
+  "author": {
+    "name": "Justin"
+  }
+}
