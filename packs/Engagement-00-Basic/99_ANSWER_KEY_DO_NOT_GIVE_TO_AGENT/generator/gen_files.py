@@ -256,17 +256,17 @@ def leave_report():
 APRIL = [("01/04/2026", "Tasman Property Trust - April rent", 3622.50, "Rent 1-30 April 2026"),
          ("02/04/2026", "Champion Flour Mills", 5980.00, "Statement 31 March"),
          ("03/04/2026", "Golden Bay Dairy Co-op", 2415.00, "Statement 31 March"),
-         ("07/04/2026", "Wages - week ending 5 April", 6840.00, "Payroll"),
+         ("07/04/2026", "Wages - week ending 5 April", 2930.00, "Payroll"),
          ("08/04/2026", "Te Waka Energy", 1495.00, "Invoice TWE-551907 February usage"),
          ("09/04/2026", "Nelson Packaging Supplies", 1725.00, "Statement 31 March"),
          ("10/04/2026", "Kiwi Egg Farms", 1805.00, "Statement 31 March"),
          ("14/04/2026", "Te Waka Energy", m.R(1150.00 * 1.15), "Invoice TWE-558213 March 2026 usage (1-31 Mar)"),
-         ("14/04/2026", "Wages - week ending 12 April", 6910.00, "Payroll"),
+         ("14/04/2026", "Wages - week ending 12 April", 2950.00, "Payroll"),
          ("20/04/2026", "IRD - PAYE March 2026", 3280.00, "PAYE/KiwiSaver March"),
-         ("21/04/2026", "Wages - week ending 19 April", 6795.00, "Payroll"),
+         ("21/04/2026", "Wages - week ending 19 April", 2920.00, "Payroll"),
          ("22/04/2026", "Spark Business", 172.50, "Internet & phone April"),
          ("24/04/2026", "Nelson Packaging Supplies", 960.50, "Invoice NPS-20931 dated 15 April 2026"),
-         ("28/04/2026", "Wages - week ending 26 April", 6880.00, "Payroll"),
+         ("28/04/2026", "Wages - week ending 26 April", 2945.00, "Payroll"),
          ("29/04/2026", "Tasman Bank - loan repayment", 1300.00, "Principal 1,000 + interest"),
          ]
 
@@ -493,12 +493,12 @@ def py_fs_pdf():
 
 def bank_statement_pdf():
     close = m.BS26_FINAL["090"]
-    tx = [("03 Mar", "EFTPOS settlement", None, 9850.20), ("05 Mar", "Wages", 6790.00, None),
+    tx = [("03 Mar", "EFTPOS settlement", None, 9850.20), ("05 Mar", "Wages", 2890.00, None),
           ("06 Mar", "Champion Flour Mills", 5420.00, None), ("10 Mar", "EFTPOS settlement", None, 10115.40),
-          ("12 Mar", "Wages", 6825.00, None), ("16 Mar", "Rent - Tasman Property Trust", 3622.50, None),
-          ("17 Mar", "EFTPOS settlement", None, 9990.75), ("19 Mar", "Wages", 6870.00, None),
+          ("12 Mar", "Wages", 2915.00, None), ("16 Mar", "Rent - Tasman Property Trust", 3622.50, None),
+          ("17 Mar", "EFTPOS settlement", None, 9990.75), ("19 Mar", "Wages", 2940.00, None),
           ("20 Mar", "IRD PAYE Feb", 3190.00, None), ("24 Mar", "EFTPOS settlement", None, 10240.10),
-          ("26 Mar", "Wages", 6805.00, None), ("28 Mar", "Nelson Hospital Kitchens", None, 5980.00),
+          ("26 Mar", "Wages", 2905.00, None), ("28 Mar", "Nelson Hospital Kitchens", None, 5980.00),
           ("29 Mar", "Tasman Bank loan repayment", 1306.25, None), ("31 Mar", "Interest", None, 14.85),
           ("31 Mar", "Account fee", 25.00, None)]
     net = sum((c or 0) - (d or 0) for _, _, d, c in tx)
